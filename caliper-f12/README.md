@@ -14,6 +14,47 @@ tags:
 - vision
 ---
 
+# Caliper F12: fetal biometry from the ultrasound screen (Brazilian Portuguese)
+
+*Português abaixo.*
+
+**Fetal biometry and obstetric pre-report from the ultrasound screen.** Reads an obstetric ultrasound screen and returns the biometry (BPD, OFD, AC, FL), the Doppler indices (umbilical artery, MCA, uterine arteries, ductus venosus), the fetal heart rate and the amniotic fluid. It reads the number the machine printed and, when that number is covered, measures from the calipers on the image.
+
+> This is the **previous** version of the model we use. Our rule: we use the best version and publish the one before it.
+> The version in use today is **F12b**. Its result: a single adapter; measuring error BPD 1.67 mm, OFD 2.04, FL 1.44, AC 6.21; gestational age from the measured screen right in 94% of a 414-exam test set, one point below the 95% ceiling.
+
+## What it does
+
+- **Input:** an obstetric ultrasound screen (image) and the task question (in Portuguese).
+- **Output:** the measurements as short text, in mm, cm/s or bpm, per structure.
+- **Base model:** [Qwen/Qwen3.5-4B](https://huggingface.co/Qwen/Qwen3.5-4B), Apache 2.0 license.
+- **Language:** Brazilian Portuguese (prompts and answers).
+
+## How it was trained
+
+- **This version:** continues from epoch 2; 6,226 screens in 14,247 examples (10,247 Doppler, FHR and fluid, plus 4,000 biometry to avoid forgetting); LoRA rank 32, learning rate 5e-5, one epoch; 11.2 h on one RTX 3080 Ti at 180 W.
+- **Data:** screens from a legacy clinical archive of obstetric ultrasound, with the ground truth taken from the signed report; split by patient (10% test, fixed seed).
+- **Against shortcuts:** for the measuring task the box with the printed number is covered, so the model only sees the calipers, the ruler and the short label.
+
+## Result of this version
+
+reads Doppler, FHR and amniotic fluid almost without error; the measured AC got worse than in epoch 2. (Project studies E38.)
+
+## Limitations
+
+- the measured AC is worse than in epoch 2 (6.97 mm mean error).
+- fluid measurement is not report-grade (AFI 0.76 cm mean error).
+- no case-by-case review by a physician yet.
+- Research model. It does not replace the exam or the physician's report.
+
+## What is not published
+
+Only the adapter and this card. No ultrasound screen, report or patient data is published.
+
+---
+
+# Em português
+
 # Caliper, versão F12
 
 **Biometria fetal e pré-laudo obstétrico pela tela do ultrassom.** Lê a tela do ultrassom obstétrico e devolve as medidas da biometria (DBP, DOF, CA, fêmur), o Doppler (umbilical, ACM, uterinas, ducto venoso), a FC e o líquido amniótico. Lê o número que o aparelho escreveu e mede pelas cruzes quando o número está coberto.

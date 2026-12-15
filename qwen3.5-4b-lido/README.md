@@ -17,8 +17,7 @@ tags:
 
 **Knowledge of the Brazilian public health system (SUS) clinical protocols, in Portuguese.** Qwen3.5 4B after continued pre-training on the clinical protocols and therapeutic guidelines (PCDT) of the Brazilian Ministry of Health. It answers questions about these protocols better, both open-ended and true/false. "Lido" means "well-read".
 
-> This is the **previous** version of the model we use. Our rule: we use the best version and publish the one before it.
-> The version in use today is **S5-nano lido (the same reading on top of Maritaca AI's S5-nano)**. Its result: true/false 71.2% (base 65.6%); open questions 68.5% (base 39.3%).
+> No version of this model is in use today: clinical management got worse with the reading (project study E49), and everything goes to the base S5-nano, without the reading.
 
 ## What it does
 
@@ -55,8 +54,7 @@ Only the adapter and this card. No ultrasound screen, report or patient data is 
 
 **Conhecimento dos protocolos clínicos do SUS em português.** O Qwen3.5 4B depois de ler os protocolos clínicos e diretrizes terapêuticas do Ministério da Saúde (pacote A). Responde melhor perguntas sobre esses protocolos, abertas ou de verdadeiro ou falso.
 
-> Esta é a versão **anterior** à que usamos. A regra do projeto é usar a melhor versão e publicar a anterior.
-> A versão em uso hoje é a **S5-nano lido**. Resultado dela: verdadeiro ou falso 71,2% (origem 65,6%); perguntas abertas 68,5% (origem 39,3%).
+> Nenhuma versão deste modelo está em uso hoje: a conduta piorou com a leitura (E49), e tudo vai para o S5-nano de origem, sem leitura.
 
 ## O que faz
 
@@ -89,5 +87,6 @@ Só o adaptador e este cartão. Nenhuma tela, laudo ou dado de paciente é publi
 | Versão | Data | Situação | Resultado |
 |---|---|---|---|
 | Qwen3.5 4B lido | 2026-12-05 | anterior | verdadeiro ou falso 68,1% (origem 59,8%); perguntas abertas 61,4% (origem 22%) |
+| S5-nano lido | 2026-12-07 | guardada | verdadeiro ou falso 71,2% (origem 65,6%); perguntas abertas 68,5% (origem 39,3%); conduta no CondutaBench 48,9 (origem 67,4), com dano em 19,7% (origem 10,9%) (E49) |
 
 Projeto nanotest (Xdiag). Cartão gerado de `central/nossos-modelos.json` em 2026-12-14.
